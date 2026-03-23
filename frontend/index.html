@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareerLens — AI Career Prediction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Background noise texture -->
+  <div class="bg-noise"></div>
+  <div class="bg-gradient"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">CareerLens</span>
+      </div>
+      <p class="tagline">AI-Powered Career Domain Prediction</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main-container">
+
+    <section class="intro-section">
+      <h1 class="hero-title">Discover Your<br/><em>Ideal Career Path</em></h1>
+      <p class="hero-sub">Fill in your academic profile and personality traits. Our model analyses 25 features to predict your strongest career domain.</p>
+    </section>
+
+    <form id="careerForm" class="prediction-form" novalidate>
+
+      <!-- STEP 1: Stream -->
+      <div class="form-card" id="step-stream">
+        <div class="card-label">Step 01</div>
+        <h2 class="card-title">Academic Stream</h2>
+        <div class="field-group">
+          <label class="field-label" for="stream">Your Stream</label>
+          <div class="select-wrapper">
+            <select id="stream" name="stream" required>
+              <option value="" disabled selected>Select your stream</option>
+              <option value="0">Science</option>
+              <option value="1">Commerce</option>
+              <option value="2">Arts</option>
+            </select>
+            <span class="select-arrow">↓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Subject Marks (dynamic) -->
+      <div class="form-card hidden" id="step-marks">
+        <div class="card-label">Step 02</div>
+        <h2 class="card-title">Subject Marks <span class="marks-range">(out of 100)</span></h2>
+
+        <!-- Science subjects -->
+        <div id="science-marks" class="marks-group hidden">
+          <div class="marks-grid">
+            <div class="marks-field">
+              <label class="field-label" for="math_marks">Mathematics</label>
+              <input type="number" id="math_marks" name="math_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="physics_marks">Physics</label>
+              <input type="number" id="physics_marks" name="physics_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="chemistry_marks">Chemistry</label>
+              <input type="number" id="chemistry_marks" name="chemistry_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="biology_marks">Biology</label>
+              <input type="number" id="biology_marks" name="biology_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="language_marks_sci">Language</label>
+              <input type="number" id="language_marks_sci" name="language_marks_sci" min="0" max="100" placeholder="0–100"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commerce subjects -->
+        <div id="commerce-marks" class="marks-group hidden">
+          <div class="marks-grid">
+            <div class="marks-field">
+              <label class="field-label" for="accountancy_marks">Accountancy</label>
+              <input type="number" id="accountancy_marks" name="accountancy_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="business_marks">Business Studies</label>
+              <input type="number" id="business_marks" name="business_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="economics_marks">Economics</label>
+              <input type="number" id="economics_marks" name="economics_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="math_marks_com">Mathematics</label>
+              <input type="number" id="math_marks_com" name="math_marks_com" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="language_marks_com">Language</label>
+              <input type="number" id="language_marks_com" name="language_marks_com" min="0" max="100" placeholder="0–100"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arts subjects -->
+        <div id="arts-marks" class="marks-group hidden">
+          <div class="marks-grid">
+            <div class="marks-field">
+              <label class="field-label" for="history_marks">History</label>
+              <input type="number" id="history_marks" name="history_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="political_science_marks">Political Science</label>
+              <input type="number" id="political_science_marks" name="political_science_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="geography_marks">Geography</label>
+              <input type="number" id="geography_marks" name="geography_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="sociology_marks">Sociology</label>
+              <input type="number" id="sociology_marks" name="sociology_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="psychology_marks">Psychology</label>
+              <input type="number" id="psychology_marks" name="psychology_marks" min="0" max="100" placeholder="0–100"/>
+            </div>
+            <div class="marks-field">
+              <label class="field-label" for="language_marks_arts">Language</label>
+              <input type="number" id="language_marks_arts" name="language_marks_arts" min="0" max="100" placeholder="0–100"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Personality & Traits -->
+      <div class="form-card hidden" id="step-personality">
+        <div class="card-label">Step 03</div>
+        <h2 class="card-title">Personality &amp; Traits</h2>
+
+        <div class="fields-row">
+          <div class="field-group">
+            <label class="field-label" for="personality">Personality Type</label>
+            <div class="select-wrapper">
+              <select id="personality" name="personality" required>
+                <option value="" disabled selected>Select type</option>
+                <option value="0">Introvert</option>
+                <option value="1">Extrovert</option>
+                <option value="2">Ambivert</option>
+              </select>
+              <span class="select-arrow">↓</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="strength">Core Strength</label>
+            <div class="select-wrapper">
+              <select id="strength" name="strength" required>
+                <option value="" disabled selected>Select strength</option>
+                <option value="0">Creative</option>
+                <option value="1">Leadership</option>
+                <option value="2">Logical</option>
+              </select>
+              <span class="select-arrow">↓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-fields">
+          <div class="slider-field">
+            <label class="field-label">Stress Tolerance <span class="slider-val" id="stress_val">3</span>/5</label>
+            <input type="range" id="stress_tolerance" name="stress_tolerance" min="1" max="5" value="3" class="slider"/>
+            <div class="slider-ticks"><span>Low</span><span>High</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Passion & Experience -->
+      <div class="form-card hidden" id="step-passion">
+        <div class="card-label">Step 04</div>
+        <h2 class="card-title">Passion &amp; Experience</h2>
+
+        <div class="fields-row">
+          <div class="field-group">
+            <label class="field-label" for="talent_area">Talent Area</label>
+            <div class="select-wrapper">
+              <select id="talent_area" name="talent_area" required>
+                <option value="" disabled selected>Select talent</option>
+                <option value="0">Dance</option>
+                <option value="1">Singing</option>
+                <option value="2">Instrument Playing</option>
+                <option value="3">Sports</option>
+                <option value="4">Drawing</option>
+                <option value="5">Sculpting</option>
+                <option value="6">Painting</option>
+                <option value="7">Other</option>
+              </select>
+              <span class="select-arrow">↓</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="experience">Years of Experience</label>
+            <div class="select-wrapper">
+              <select id="experience" name="experience" required>
+                <option value="" disabled selected>Select range</option>
+                <option value="0">1–2 years</option>
+                <option value="1">3–5 years</option>
+                <option value="2">6+ years</option>
+              </select>
+              <span class="select-arrow">↓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fields-row">
+          <div class="field-group">
+            <label class="field-label" for="consistency">Practice Consistency</label>
+            <div class="select-wrapper">
+              <select id="consistency" name="consistency" required>
+                <option value="" disabled selected>How often?</option>
+                <option value="0">Yearly</option>
+                <option value="1">Monthly</option>
+                <option value="2">Weekly</option>
+                <option value="3">Daily</option>
+              </select>
+              <span class="select-arrow">↓</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="training_type">Training Type</label>
+            <div class="select-wrapper">
+              <select id="training_type" name="training_type" required>
+                <option value="" disabled selected>Select type</option>
+                <option value="0">Self Learning</option>
+                <option value="1">Professional Training</option>
+              </select>
+              <span class="select-arrow">↓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="performance_level">Highest Performance Level</label>
+          <div class="select-wrapper">
+            <select id="performance_level" name="performance_level" required>
+              <option value="" disabled selected>Select level</option>
+              <option value="0">None</option>
+              <option value="1">School Level</option>
+              <option value="2">District Level</option>
+              <option value="3">State Level</option>
+              <option value="4">National Level</option>
+              <option value="5">International Level</option>
+            </select>
+            <span class="select-arrow">↓</span>
+          </div>
+        </div>
+
+        <div class="slider-fields three-col">
+          <div class="slider-field">
+            <label class="field-label">Public Exposure <span class="slider-val" id="exposure_val">3</span>/5</label>
+            <input type="range" id="public_exposure" name="public_exposure" min="1" max="5" value="3" class="slider"/>
+            <div class="slider-ticks"><span>Low</span><span>High</span></div>
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Risk Tolerance <span class="slider-val" id="risk_val">3</span>/5</label>
+            <input type="range" id="risk_tolerance" name="risk_tolerance" min="1" max="5" value="3" class="slider"/>
+            <div class="slider-ticks"><span>Low</span><span>High</span></div>
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Family Support <span class="slider-val" id="family_val">3</span>/5</label>
+            <input type="range" id="family_support" name="family_support" min="1" max="5" value="3" class="slider"/>
+            <div class="slider-ticks"><span>Low</span><span>High</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-section hidden" id="step-submit">
+        <button type="submit" class="predict-btn" id="submitBtn">
+          <span class="btn-text">Predict My Career</span>
+          <span class="btn-icon">→</span>
+        </button>
+        <p class="submit-note">All fields must be filled to proceed</p>
+      </div>
+
+    </form>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+      <div class="loading-inner">
+        <div class="loading-ring"></div>
+        <p class="loading-text">Analysing your profile<span class="loading-dots"></span></p>
+      </div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="result-panel hidden" id="resultPanel">
+      <div class="result-inner">
+        <div class="result-badge" id="resultBadge">◈</div>
+        <p class="result-label">Predicted Career Domain</p>
+        <h2 class="result-title" id="resultTitle">—</h2>
+        <div class="confidence-bar-wrap">
+          <div class="confidence-label">Model Confidence</div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidenceFill"></div>
+          </div>
+          <div class="confidence-pct" id="confidencePct">—</div>
+        </div>
+        <div class="job-roles-section" id="jobRolesSection">
+          <div class="job-roles-label">Suggested Job Roles</div>
+          <div class="job-roles-chips" id="jobRolesChips"></div>
+        </div>
+        <button class="reset-btn" id="resetBtn">← Start Over</button>
+      </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner hidden" id="errorBanner">
+      <span class="error-icon">⚠</span>
+      <span class="error-msg" id="errorMsg">An error occurred.</span>
+      <button class="error-close" id="errorClose">✕</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>CareerLens · RandomForest ML · FastAPI Backend</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
